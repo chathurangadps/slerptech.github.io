@@ -1,0 +1,58 @@
+"""Check site layouts without contacting any production services."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from xml.etree import ElementTree
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = Path("/tmp/slerptech-responsive")
+OUT.mkdir(exist_ok=True)
+BASE = "http://127.0.0.1:8765"
+server = ThreadingHTTPServer(("127.0.0.1", 8765), lambda *a, **kw: SimpleHTTPRequestHandler(*a, directory=str(ROOT), **kw))
+Thread(target=server.serve_forever, daemon=True).start()
+urls = [urlsplit(x.text).path for x in ElementTree.parse(ROOT/"sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+assert len(urls) == len(set(urls)) and len(urls) >= 15
+try:
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        for width, height in ((1440, 900), (768, 1024), (390, 844)):
+            context = browser.new_context(viewport={"width": width, "height": height}, reduced_motion="reduce")
+            # Reject every non-local request (including the production inquiry API).
+            context.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE+"/") else r.abort())
+            page = context.new_page()
+            errors, failures = [], []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.on("response", lambda r: failures.append((r.status, r.url)) if r.status >= 400 else None)
+            for path in urls:
+                response = page.goto(BASE + path, wait_until="networkidle")
+                assert response and response.ok, (path, response.status)
+                assert page.locator("h1").count() == 1, path
+                assert page.locator("h1").is_visible(), path
+                assert page.locator(".brand img").evaluate("(i) => i.complete && i.naturalWidth > 0"), path
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, path, "horizontal overflow")
+                assert page.locator("link[rel=canonical]").get_attribute("href") == "https://slerptech.com" + path, path
+                name = path.strip("/").replace("/", "-") or "home"
+                page.screenshot(path=str(OUT / f"{width}-{name}.png"), full_page=True)
+                if width <= 1280:
+                    toggle = page.locator(".menu-toggle")
+                    assert toggle.is_visible(), (width, path)
+                    assert not page.locator("#main-navigation").is_visible(), path
+                    toggle.click()
+                    assert toggle.get_attribute("aria-expanded") == "true", path
+                    assert page.locator("#main-navigation").is_visible(), path
+                    page.locator('#main-navigation a[href="/services/"]').click()
+                    page.wait_for_url(BASE + "/services/")
+                    assert not page.locator("#main-navigation").is_visible()
+                else:
+                    assert page.locator("#main-navigation").is_visible(), path
+                    assert not page.locator(".menu-toggle").is_visible(), path
+                print(f"PASS {width}px {path}")
+            assert not errors, errors
+            assert not failures, failures
+            context.close()
+        browser.close()
+finally:
+    server.shutdown()
+print(f"PASS: {len(urls)} URLs at all three viewport widths, images, navigation, canonical URLs, no horizontal overflow or browser errors.")

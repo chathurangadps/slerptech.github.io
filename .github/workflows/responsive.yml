@@ -1,0 +1,28 @@
+name: Website responsive checks
+on:
+  push:
+    branches:
+      - 'seo/**'
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install browser test dependency
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Check all pages on desktop and mobile
+        run: python .github/scripts/check-responsive.py
+      - name: Upload review screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: responsive-screenshots
+          path: /tmp/slerptech-responsive
+          retention-days: 7
