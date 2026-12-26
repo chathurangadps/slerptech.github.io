@@ -1,7 +1,9 @@
 (() => {
   const header = document.querySelector('.site-header');
+  if (!header) return;
   const toggle = header.querySelector('.menu-toggle');
   const navigation = document.getElementById('main-navigation');
+  if (!toggle || !navigation) return;
   const compact = window.matchMedia('(max-width: 1280px)');
   const backToTop = document.querySelector('.scroll-button');
   const updateBackToTop = () => {
@@ -30,7 +32,9 @@
     const link = event.target.closest('a');
     if (!link || !compact.matches) return;
     setOpen(false);
-    const target = document.querySelector(link.getAttribute('href'));
+    const href = link.getAttribute('href');
+    if (!href || !href.startsWith('#') || href.length < 2) return;
+    const target = document.getElementById(href.slice(1));
     if (target) {
       target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });

@@ -1,54 +1,27 @@
-## Purpose
+# SLERPTECH static website
 
-This repository is a minimal, static GitHub Pages site (single-page HTML). These instructions give concise, actionable guidance for AI coding agents to be immediately productive editing, previewing, and extending this codebase.
+This repository is a static, multi-page GitHub Pages site hosted from the repository root. The existing production deployment uses the main branch. Keep changes on a feature branch and open a pull request for review before publishing.
 
-## Big picture
+## Architecture
+- `index.html`: homepage and inquiry form; keep the existing API integration intact unless explicitly asked to change it.
+- `services/`: indexable service directory and individual service pages.
+- `solutions/`: solution landing pages.
+- `resources/`: indexable directory and technical guides.
+- `styles.css`: shared design system and responsive page styles.
+- `navigation.js`: responsive menu, supports both fragment and normal page links.
+- `entrance.js`: progressive enhancement for homepage entrance motion.
+- `sitemap.xml`: list each canonical public content URL; record meaningful content modification dates accurately.
+- `robots.txt`, `404.html`, `CNAME`: crawl policy, error page and custom domain mapping.
 
-- What it is: a single static page served from the repository root (`index.html`) and a `CNAME` file for a custom domain.
-- Why: lightweight coming-soon landing page with no build step, no package manager, and minimal JS.
+## Page requirements
+- Each public content URL must have a unique title, description, self-referencing canonical and one H1.
+- Use static crawlable HTML links, semantic headings, appropriate structured data and accessible navigation.
+- Use root-relative paths on nested pages. Reuse the existing brand and styles; do not introduce a framework or a runtime dependency.
+- Keep factual service descriptions grounded in actual offerings. Do not publish unapproved client names, sensitive data, fabricated outcomes or claims.
+- Do not introduce analytics trackers or identifiers without approval. Do not send inquiry field values to analytics.
 
-## Key files
+## Local preview
+Run `python3 -m http.server 8000` in the repository root. Preview the homepage and nested URLs at mobile and desktop widths. Verify metadata, canonical URLs, sitemap coverage, internal links, JSON-LD and inquiry routing. Never send test inquiries to production unless authorized.
 
-- `index.html` — single HTML document, inline CSS in the `<head>`, minimal inline JS (auto-updates year). Edit this to change content, layout, or styles.
-- `CNAME` — custom domain used by GitHub Pages; do not remove or overwrite unintentionally.
-
-## Local developer workflows (explicit)
-
-- Preview quickly (macOS, zsh):
-
-  python3 -m http.server 8000
-
-  Then open http://localhost:8000/index.html in your browser. (Recommended alternative: VS Code Live Server.)
-
-- Deploy: push to the `main` branch. This repo is a GitHub Pages site hosted from the repository root; pushing to `main` publishes the site. No build step required.
-
-## Project-specific conventions & patterns
-
-- Single-file site: prefer small, self-contained edits in `index.html`. There are no partial templates or build tooling.
-- Styling: styles are inline inside the `<style>` tag in `index.html`. When adding larger CSS, consider creating a new file (e.g., `styles.css`) and linking it from `index.html` to keep the HTML readable.
-- Forms: the email form uses `action="#"` as a placeholder. Replace with your form provider (Mailchimp, Formspree, or a backend endpoint). No backend exists in this repo.
-- JavaScript: only minimal inline script (setting footer year). For additional behavior, add a separate `.js` file and link it.
-
-## Examples (explicit edits)
-
-- Change brand text: edit the `.logo` div content in `index.html`.
-- Change countdown values: update the markup inside the `.time-value` elements — they are static numbers (there's no dynamic countdown script).
-- Add a new page: create `about.html` at repo root and link it from `index.html`.
-
-## Safety notes
-
-- Do not delete or change `CNAME` unless you intend to change the domain. Removing it can break the custom domain mapping.
-- Because there's no CI or tests in this repo, prefer small, reversible commits and open a PR if collaboration is required.
-
-## Suggested commit & PR guidance for the agent
-
-- Make focused changes with descriptive commits (e.g., `fix: update brand text in index.html`).
-- For larger UI changes, create a branch and open a PR so maintainers can review visual changes before publishing.
-
-## What I couldn't discover
-
-- No build/test commands or CI configs are present. If you expect a build pipeline, ask the repo owner before adding tooling.
-
----
-
-If any part of the site or workflow above is incorrect or you'd like more detail (e.g., example form integration, suggested file structure for multiple pages), tell me which area to expand and I will update this file.
+## Deployment
+Keep `CNAME` and existing GitHub Pages deployment settings intact. Merge to main only after review and explicit approval. After deployment, verify public URLs, sitemap, Google Search Console indexing, and PageSpeed results.

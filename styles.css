@@ -79,7 +79,7 @@ h1 span { color: var(--orange); }
 .platform-source { margin-top: 28px; }
 .modernization-callout { display: grid; grid-template-columns: 1.25fr .85fr; gap: 64px; padding: 42px; margin-bottom: 42px; background: var(--navy); color: #fff; border-top: 3px solid var(--orange); }
 .modernization-callout .eyebrow { color: var(--orange); margin-bottom: 16px; }
-.modernization-callout h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.modernization-callout h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
 .modernization-callout p { color: #c3cedd; margin-top: 18px; max-width: 700px; }
 .modernization-callout .modernization-lead { color: #fff; font-size: 1.15rem; font-weight: 600; }
 .modernization-callout .button { margin-top: 26px; }
@@ -527,3 +527,34 @@ body{background:var(--navy)}
 
 /* Keep content sections neutral; footer owns its dark background. */
 body{background:#fff!important}
+
+/* Shared styles for indexable service and resource landing pages. */
+.seo-service-link { display: flex; width: fit-content; margin-top: 16px; color: var(--red); }
+.modernization-callout .seo-service-link { color: var(--orange); }
+.seo-breadcrumbs { padding-block: 12px; border-bottom: 1px solid var(--line); }
+.seo-breadcrumbs nav { flex-wrap: wrap; gap: 8px 12px; font-size: .875rem; color: var(--muted); }
+.seo-breadcrumbs nav a { padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.seo-hero { padding-block: clamp(52px, 7vw, 88px); }
+.seo-hero h1 { font-size: clamp(2.35rem, 5vw, 4.4rem); max-width: 1000px; overflow-wrap: anywhere; }
+.seo-hero .hero-description { max-width: 760px; }
+.seo-content { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 60px; }
+.seo-content h2, .seo-section-title { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.seo-detail { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
+.seo-detail h3 { font-size: 1.35rem; margin-bottom: 12px; }
+.seo-detail h2 + h3 { margin-top: 18px; }
+.seo-detail p, .seo-card p { color: var(--muted); }
+.seo-aside { align-self: start; padding: 28px; background: #f2f5f9; border-top: 3px solid var(--orange); }
+.seo-aside h2 { font-size: 1.4rem; }
+.seo-aside ul { list-style: none; padding: 0; }
+.seo-aside li { border-bottom: 1px solid var(--line); padding-block: 12px; }
+.seo-aside a:hover, .seo-card h3 a:hover { color: var(--red); text-decoration: underline; }
+.seo-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.seo-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-top: 3px solid var(--orange); padding: 28px; }
+.seo-card h3 { font-size: 1.4rem; }
+.seo-card p { margin-block: 14px 18px; }
+.seo-card .seo-service-link { margin-top: auto; }
+.seo-cta { background: #f2f5f9; padding-block: 48px; }
+.seo-cta h2 { font-size: clamp(1.75rem,3vw,2.5rem); }
+.seo-cta p { margin-block: 14px 22px; color: var(--muted); }
+@media(max-width: 900px) { .seo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .seo-content { grid-template-columns: minmax(0,1fr); gap: 34px; } }
+@media(max-width: 600px) { .seo-grid { grid-template-columns: minmax(0,1fr); } .seo-card, .seo-aside { padding: 20px; } }
