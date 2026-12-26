@@ -14,7 +14,7 @@ BASE = "http://127.0.0.1:8765"
 server = ThreadingHTTPServer(("127.0.0.1", 8765), lambda *a, **kw: SimpleHTTPRequestHandler(*a, directory=str(ROOT), **kw))
 Thread(target=server.serve_forever, daemon=True).start()
 urls = [urlsplit(x.text).path for x in ElementTree.parse(ROOT/"sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-assert len(urls) == len(set(urls)) and len(urls) >= 15
+assert len(urls) == len(set(urls)) and len(urls) >= 17
 try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -34,6 +34,14 @@ try:
                 assert page.locator(".brand img").evaluate("(i) => i.complete && i.naturalWidth > 0"), path
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, path, "horizontal overflow")
                 assert page.locator("link[rel=canonical]").get_attribute("href") == "https://slerptech.com" + path, path
+                assert page.locator("meta[name=description]").get_attribute("content"), path
+                assert page.locator("meta[name=robots]").get_attribute("content").startswith("index, follow"), path
+                assert page.evaluate("""() => [...document.querySelectorAll('script[type="application/ld+json"]')].length > 0 && [...document.querySelectorAll('script[type="application/ld+json"]')].every(s => Boolean(JSON.parse(s.textContent)))"""), path
+                if path in ("/", "/services/", "/services/erp-support/"):
+                    for new_path in ("/services/erp-support-portal/", "/services/infrastructure-monitoring/"):
+                        assert page.locator(f'a[href="{new_path}"]').count() > 0, (path, new_path)
+                if path == "/services/erp-support-portal/":
+                    assert page.locator('a[href="https://support.slerptech.com/"]').is_visible(), path
                 name = path.strip("/").replace("/", "-") or "home"
                 page.screenshot(path=str(OUT / f"{width}-{name}.png"), full_page=True)
                 if width <= 1280:
@@ -61,7 +69,7 @@ try:
           new PerformanceObserver(list => {
             for (const e of list.getEntries()) if (!e.hadRecentInput) window.__initialCLS += e.value;
           }).observe({type:'layout-shift', buffered:true});""")
-        for path in ("/", "/services/", "/services/idempiere-consulting/"):
+        for path in ("/", "/services/", "/services/idempiere-consulting/", "/services/erp-support-portal/", "/services/infrastructure-monitoring/"):
             page.goto(BASE + path, wait_until="networkidle")
             page.wait_for_timeout(500)
             cls = page.evaluate("window.__initialCLS")
