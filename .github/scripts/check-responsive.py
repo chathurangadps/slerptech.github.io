@@ -63,6 +63,18 @@ try:
                     assert page.title().endswith(" | SLERPTECH"), path
                     assert page.locator('a[href="/#contact"]').count() > 0, path
                     assert page.evaluate("""() => JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].some(x => x['@type'] === 'Article' && x.headline === document.querySelector('h1').textContent)"""), path
+                if path == "/":
+                    assert "ADempiere & iDempiere ERP" in page.locator("h1").inner_text()
+                    assert page.locator("#services .service-grid > article").count() == 7
+                    assert page.locator("#enterprise-solutions .enterprise-card h3").all_inner_texts() == ["Security & Identity", "Cloud & Resilience", "Managed IT Operations"]
+                    for guide_path in NEW_GUIDES:
+                        assert page.locator(f'#enterprise-solutions a[href="{guide_path}"]').count() == 1, guide_path
+                    for anchor in ("services", "enterprise-solutions", "enterprise-security", "enterprise-resilience", "enterprise-operations", "idempiere", "migration", "erp", "crm", "scm", "ai", "agentic-ai", "why-slerptech", "approach", "contact"):
+                        assert page.locator(f"#{anchor}").count() == 1, anchor
+                    assert page.locator("#contact #inquiry-form").count() == 1
+                    assert page.locator("#contact #inquiry-form button[type=submit]").is_visible()
+                    assert page.locator("#enterprise-solutions a[href='/resources/']").count() == 1
+                    assert page.title() == "ADempiere & iDempiere ERP & Enterprise Solutions | SLERPTECH"
                 nav = page.locator("#main-navigation")
                 assert nav.locator(".nav-disclosure > summary").all_inner_texts() == ["ERP Services", "Enterprise Solutions", "About Us"], path
                 assert nav.locator(".nav-contact").inner_text().startswith("Let’s Discuss Your Project"), path
@@ -70,6 +82,9 @@ try:
                 assert not nav.locator(".nav-disclosure[open]").count(), path
                 name = path.strip("/").replace("/", "-") or "home"
                 page.screenshot(path=str(OUT / f"{width}-{name}.png"), full_page=True)
+                if path == "/":
+                    page.locator("#enterprise-solutions").screenshot(path=str(OUT / f"{width}-homepage-enterprise.png"))
+                    page.evaluate("window.scrollTo(0, 0)")
                 if width <= 1280:
                     toggle = page.locator(".menu-toggle")
                     assert toggle.is_visible(), (width, path)

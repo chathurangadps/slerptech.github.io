@@ -604,3 +604,36 @@ body{background:#fff!important}
 @media (prefers-reduced-motion: reduce) {
   #main-navigation .nav-chevron { transition: none; }
 }
+
+/* Homepage: ERP-first enterprise positioning. */
+.homepage-hero .hero-copy h1 { font-size: clamp(2.75rem, 4.6vw, 4.5rem); line-height: 1.12; }
+.homepage-hero .hero-description { margin-top: 20px; }
+.enterprise-platform h2 { margin-block: 22px; }
+.enterprise-platform .platform-row { padding-block: 18px; }
+.enterprise-platform .platform-row:last-child { border-bottom: 1px solid #3b4961; }
+.enterprise-section { background: #f8fafc; }
+.enterprise-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.enterprise-card { min-width: 0; padding: 28px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--orange); }
+.enterprise-card h3 { font-size: 1.55rem; line-height: 1.2; }
+.enterprise-card > p { color: var(--muted); margin-top: 12px; }
+.enterprise-links { list-style: none; padding: 0; margin: 20px 0 0; }
+.enterprise-links li { border-top: 1px solid var(--line); }
+.enterprise-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 11px 0; line-height: 1.45; font-size: .9375rem; font-weight: 550; }
+.enterprise-links a span { color: var(--red); flex-shrink: 0; }
+.enterprise-links a:hover { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.enterprise-resource-callout { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 26px; padding: 24px 28px; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--orange); }
+.enterprise-resource-callout h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.enterprise-resource-callout p { color: var(--muted); }
+.enterprise-resource-callout .text-link { color: var(--red); flex-shrink: 0; min-height: 44px; }
+@media(max-width: 900px) {
+  .homepage-hero .hero-copy h1 { font-size: clamp(2.5rem, 6.1vw, 3.9rem); }
+  .enterprise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .enterprise-grid .enterprise-card:last-child { grid-column: 1 / -1; }
+  .enterprise-resource-callout { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
+@media(max-width: 600px) {
+  .homepage-hero .hero-copy h1 { font-size: clamp(2.2rem, 9vw, 2.8rem); }
+  .enterprise-grid { grid-template-columns: minmax(0, 1fr); }
+  .enterprise-card, .enterprise-resource-callout { padding: 22px; }
+  .enterprise-grid .enterprise-card:last-child { grid-column: auto; }
+}
