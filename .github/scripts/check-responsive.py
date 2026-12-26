@@ -50,7 +50,8 @@ try:
                 if path in ("/", "/resources/", "/services/erp-integration/", "/services/erp-security-assessment/", "/resources/erp-security-hardening-checklist/"):
                     assert page.locator('a[href="/resources/keycloak-centralized-identity-access-management/"]').count() > 0, path
                 if path == "/resources/keycloak-centralized-identity-access-management/":
-                    assert page.locator("h1").inner_text().startswith("Keycloak Integration"), path
+                    assert page.locator("h1").inner_text() == "Enterprise Identity & Access Management", path
+                    assert "powered by Keycloak" in page.locator(".hero-description").inner_text(), path
                     assert page.locator('a[href="/#contact"]').count() > 0, path
                 name = path.strip("/").replace("/", "-") or "home"
                 page.screenshot(path=str(OUT / f"{width}-{name}.png"), full_page=True)
