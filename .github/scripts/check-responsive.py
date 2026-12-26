@@ -14,7 +14,7 @@ BASE = "http://127.0.0.1:8765"
 server = ThreadingHTTPServer(("127.0.0.1", 8765), lambda *a, **kw: SimpleHTTPRequestHandler(*a, directory=str(ROOT), **kw))
 Thread(target=server.serve_forever, daemon=True).start()
 urls = [urlsplit(x.text).path for x in ElementTree.parse(ROOT/"sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-assert len(urls) == len(set(urls)) and len(urls) >= 18
+assert len(urls) == len(set(urls)) and len(urls) >= 19
 try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -47,6 +47,11 @@ try:
                 if path == "/resources/erp-security-hardening-checklist/":
                     assert page.locator("h1").inner_text().startswith("ERP Security Hardening Checklist"), path
                     assert page.locator('a[href="/services/erp-security-assessment/"]').count() > 0, path
+                if path in ("/", "/resources/", "/services/erp-integration/", "/services/erp-security-assessment/", "/resources/erp-security-hardening-checklist/"):
+                    assert page.locator('a[href="/resources/keycloak-centralized-identity-access-management/"]').count() > 0, path
+                if path == "/resources/keycloak-centralized-identity-access-management/":
+                    assert page.locator("h1").inner_text().startswith("Keycloak Integration"), path
+                    assert page.locator('a[href="/#contact"]').count() > 0, path
                 name = path.strip("/").replace("/", "-") or "home"
                 page.screenshot(path=str(OUT / f"{width}-{name}.png"), full_page=True)
                 if width <= 1280:
@@ -74,7 +79,7 @@ try:
           new PerformanceObserver(list => {
             for (const e of list.getEntries()) if (!e.hadRecentInput) window.__initialCLS += e.value;
           }).observe({type:'layout-shift', buffered:true});""")
-        for path in ("/", "/services/", "/services/idempiere-consulting/", "/services/erp-support-portal/", "/services/infrastructure-monitoring/", "/resources/erp-security-hardening-checklist/"):
+        for path in ("/", "/services/", "/services/idempiere-consulting/", "/services/erp-support-portal/", "/services/infrastructure-monitoring/", "/resources/erp-security-hardening-checklist/", "/resources/keycloak-centralized-identity-access-management/"):
             page.goto(BASE + path, wait_until="networkidle")
             page.wait_for_timeout(500)
             cls = page.evaluate("window.__initialCLS")
