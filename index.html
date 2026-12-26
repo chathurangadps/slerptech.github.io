@@ -70,6 +70,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="page-top">
+    <script>document.currentScript.parentElement.classList.add("navigation-ready");</script>
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="SLERPTECH home"><picture><source srcset="assets/logo1.webp?v=20261002-fast-load" type="image/webp"><img src="assets/logo1.png?v=20261002-fast-load" alt="SLERPTECH — Your Partner in ERP Excellence" width="630" height="115" fetchpriority="high" loading="eager"></picture></a>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation" hidden>
@@ -80,7 +81,7 @@
       </nav>
     </div>
   </header>
-  <script src="navigation.js?v=20261226-seo" defer></script>
+  <script src="navigation.js?v=20261226-seo" defer onerror="document.getElementById('page-top').classList.remove('navigation-ready')"></script>
   <main id="main-content">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container hero-grid">
