@@ -14,7 +14,9 @@ BASE = "http://127.0.0.1:8765"
 server = ThreadingHTTPServer(("127.0.0.1", 8765), lambda *a, **kw: SimpleHTTPRequestHandler(*a, directory=str(ROOT), **kw))
 Thread(target=server.serve_forever, daemon=True).start()
 urls = [urlsplit(x.text).path for x in ElementTree.parse(ROOT/"sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-assert len(urls) == len(set(urls)) and len(urls) >= 19
+assert len(urls) == len(set(urls)) and len(urls) >= 24
+NEW_GUIDES = {"/resources/enterprise-disaster-recovery-business-continuity/": "Enterprise Disaster Recovery & Business Continuity", "/resources/ransomware-protection-secure-backup-strategy/": "Ransomware Protection & Secure Backup Strategy", "/resources/zero-trust-secure-enterprise-access/": "Zero Trust Architecture & Secure Enterprise Access", "/resources/database-high-availability-automated-failover/": "Database High Availability & Automated Failover", "/resources/centralized-logging-security-incident-monitoring/": "Centralized Logging & Security Incident Monitoring"}
+assert set(NEW_GUIDES).issubset(urls)
 try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -53,6 +55,14 @@ try:
                     assert page.locator("h1").inner_text() == "Enterprise Identity & Access Management", path
                     assert "powered by Keycloak" in page.locator(".hero-description").inner_text(), path
                     assert page.locator('a[href="/#contact"]').count() > 0, path
+                if path in ("/", "/resources/"):
+                    for guide_path in NEW_GUIDES:
+                        assert page.locator(f'a[href="{guide_path}"]').count() > 0, (path, guide_path)
+                if path in NEW_GUIDES:
+                    assert page.locator("h1").inner_text() == NEW_GUIDES[path], path
+                    assert page.title().endswith(" | SLERPTECH"), path
+                    assert page.locator('a[href="/#contact"]').count() > 0, path
+                    assert page.evaluate("""() => JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].some(x => x['@type'] === 'Article' && x.headline === document.querySelector('h1').textContent)"""), path
                 name = path.strip("/").replace("/", "-") or "home"
                 page.screenshot(path=str(OUT / f"{width}-{name}.png"), full_page=True)
                 if width <= 1280:
@@ -80,7 +90,7 @@ try:
           new PerformanceObserver(list => {
             for (const e of list.getEntries()) if (!e.hadRecentInput) window.__initialCLS += e.value;
           }).observe({type:'layout-shift', buffered:true});""")
-        for path in ("/", "/services/", "/services/idempiere-consulting/", "/services/erp-support-portal/", "/services/infrastructure-monitoring/", "/resources/erp-security-hardening-checklist/", "/resources/keycloak-centralized-identity-access-management/"):
+        for path in ("/", "/services/", "/services/idempiere-consulting/", "/services/erp-support-portal/", "/services/infrastructure-monitoring/", "/resources/erp-security-hardening-checklist/", "/resources/keycloak-centralized-identity-access-management/", *NEW_GUIDES):
             page.goto(BASE + path, wait_until="networkidle")
             page.wait_for_timeout(500)
             cls = page.evaluate("window.__initialCLS")
