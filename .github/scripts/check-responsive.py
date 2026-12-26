@@ -1,5 +1,6 @@
 """Check site layouts without contacting any production services."""
 from pathlib import Path
+from time import sleep
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from xml.etree import ElementTree
@@ -52,6 +53,27 @@ try:
             assert not errors, errors
             assert not failures, failures
             context.close()
+        # Reproduce the first-render menu shift by intentionally delaying navigation.js.
+        context = browser.new_context(viewport={"width": 390, "height": 844})
+        context.route("**/navigation.js*", lambda r: (sleep(1), r.continue_()))
+        page = context.new_page()
+        page.add_init_script("""window.__initialCLS = 0;
+          new PerformanceObserver(list => {
+            for (const e of list.getEntries()) if (!e.hadRecentInput) window.__initialCLS += e.value;
+          }).observe({type:'layout-shift', buffered:true});""")
+        for path in ("/", "/services/", "/services/idempiere-consulting/"):
+            page.goto(BASE + path, wait_until="networkidle")
+            page.wait_for_timeout(500)
+            cls = page.evaluate("window.__initialCLS")
+            assert cls <= 0.1, (path, "initial layout shift", cls)
+            print(f"PASS delayed mobile navigation CLS {path}: {cls:.4f}")
+        context.close()
+        context = browser.new_context(viewport={"width":390, "height":844}, java_script_enabled=False)
+        page = context.new_page()
+        page.goto(BASE + "/services/")
+        assert page.locator("#main-navigation").is_visible(), "No-JavaScript navigation fallback"
+        context.close()
+        print("PASS no-JavaScript navigation fallback")
         browser.close()
 finally:
     server.shutdown()
