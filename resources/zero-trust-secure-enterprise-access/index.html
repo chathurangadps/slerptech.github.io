@@ -23,6 +23,7 @@
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preload" as="image" href="/assets/logo1.webp?v=20261002-fast-load" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="/styles.css?v=20261226-nav">
+  <link rel="stylesheet" href="/assets/guide-diagrams.css?v=20261226">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -122,7 +123,14 @@
 <section class="seo-detail"><h3>5. Enforce decisions at every relevant boundary</h3><p>Use trusted gateways or application and API resource servers as enforcement points according to the architecture. Validate authentication and authorization for protected actions, not only at the public gateway. Existing ADempiere and iDempiere versions may require supported extensions or reviewed modernization before integrating with the proposed controls.</p></section>
 <section class="seo-detail"><h3>6. Roll out gradually and verify denial cases</h3><p>Pilot on a non-production system. Test successful login, unauthorized requests, cross-organization isolation, expired sessions, account revocation and recovery access. Monitor outcomes and adjust policies before expanding to critical systems. Preserve existing working controls until the replacement has been tested and approved.</p></section>
     <section class="seo-detail"><h2>Example: finance employee versus infrastructure administrator</h2><p>Both users may sign in with the same corporate identity platform. A finance employee is granted only approved ERP finance permissions, while an infrastructure administrator is granted independently controlled administration access. Neither role automatically grants the other's privileges.</p><p>This is an illustrative scenario, not an existing deployment or guaranteed service outcome.</p></section>
-    <section class="seo-detail"><h2>Implementation readiness checklist</h2><p><strong>1.</strong> Inventory resources, identities and approved access paths.</p>
+    
+    <section class="seo-detail guide-scenarios"><h2>Practical secure-access issues</h2><p>The following examples illustrate common enterprise challenges and possible responses. They are not claims about a particular customer deployment or guaranteed results.</p>
+<figure class="guide-flow"><strong class="guide-flow-title">Evaluate access at every relevant boundary</strong><ol class="guide-flow-list" role="list"><li><strong>User or service</strong><span>Verified identity, assigned device or workload context</span></li><li><strong>Access gateway &amp; policy</strong><span>Authorize resource and session under approved rules</span></li><li><strong>ERP or API</strong><span>Enforce local roles, data permissions and audit events</span></li></ol><figcaption>Access is resource-specific. A network connection or valid sign-in does not by itself authorize every ERP operation.</figcaption></figure>
+<h3>A remote finance employee needs ERP access but not server administration</h3><p>Give the employee access to the ERP application through the approved identity and access path, with the required financial role. Server management remains a separate privileged activity. Verify that the employee can complete ordinary work and cannot access administrative services.</p>
+<h3>A third-party integration needs to create purchase requests</h3><p>Use a supported, independently managed integration identity with a narrowly approved purpose. The application must enforce permitted operations and organizational scope; network access alone is insufficient. Test retries, denied operations and credential lifecycle before production enablement.</p>
+<h3>An IT support partner needs temporary access</h3><p>Agree a specific resource, purpose, owner, expiry and change window. Monitor the authorized session and remove the access when the work is complete. Avoid permanent broad privileges merely because temporary troubleshooting required them.</p>
+<h3>Access governance acceptance checks</h3><p>Maintain a resource-to-role matrix for staff, contractors and service identities. Test allowed transactions and denied use cases with approved representative accounts. Review privileges when roles change and ensure any emergency access is separately authorized, auditable and regularly tested.</p></section>
+<section class="seo-detail"><h2>Implementation readiness checklist</h2><p><strong>1.</strong> Inventory resources, identities and approved access paths.</p>
 <p><strong>2.</strong> Introduce MFA, least privilege and appropriate policy enforcement.</p>
 <p><strong>3.</strong> Segment database, application and management networks.</p>
 <p><strong>4.</strong> Test access denial, offboarding and emergency access before production rollout.</p></section>

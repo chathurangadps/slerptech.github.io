@@ -1,0 +1,21 @@
+/* Accessible, responsive conceptual enterprise flows. No scripts or image downloads. */
+.guide-scenarios { margin-top: 44px; }
+.guide-scenarios > p { margin-block: 14px 20px; }
+.guide-scenarios h3 { font-size: 1.25rem; margin: 26px 0 10px; }
+.guide-scenarios a { text-decoration: underline; text-underline-offset: 3px; }
+.guide-flow { margin: 24px 0 30px; padding: clamp(16px, 3vw, 24px); border: 1px solid #dbe3ed; border-radius: 8px; background: #f4f7fb; }
+.guide-flow-title { display: block; color: #182d43; font-size: 1.05rem; font-weight: 700; margin-bottom: 16px; }
+.guide-flow-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 0; margin: 0; list-style: none; }
+.guide-flow-list li { position: relative; min-width: 0; padding: 14px 12px; background: #fff; border: 1px solid #d4dee9; border-top: 3px solid #b84719; border-radius: 5px; overflow-wrap: anywhere; }
+.guide-flow-list li:not(:last-child)::after { content: "→"; position: absolute; top: 50%; right: -22px; transform: translateY(-50%); font-size: 20px; line-height: 1; font-weight: 700; color: #486581; }
+.guide-flow-list strong { display: block; color: #182d43; font-size: .98rem; line-height: 1.35; margin-bottom: 8px; }
+.guide-flow-list span { display: block; font-size: .875rem; line-height: 1.5; color: #43556a; }
+.guide-flow figcaption { color: #43556a; font-size: .875rem; line-height: 1.5; margin-top: 16px; }
+.guide-definition { margin: 16px 0 24px; padding: 0; }
+.guide-definition dt { font-weight: 700; color: #182d43; padding-top: 12px; border-top: 1px solid #dbe3ed; }
+.guide-definition dd { margin: 6px 0 14px; color: #43556a; }
+@media (max-width: 760px) {
+ .guide-flow-list { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+ .guide-flow-list li:not(:last-child)::after { content: "↓"; left: 50%; top: auto; right: auto; bottom: -25px; transform: translateX(-50%); }
+}
+@media print { .guide-flow { break-inside: avoid; background: white; } .guide-flow-list li { background: white; } }
