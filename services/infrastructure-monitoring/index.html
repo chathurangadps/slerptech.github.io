@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://slerptech.com/assets/image.png">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preload" as="image" href="/assets/logo1.webp?v=20261002-fast-load" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="/styles.css?v=20261226-seo">
+  <link rel="stylesheet" href="/styles.css?v=20261226-nav">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -88,7 +88,14 @@
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation" hidden>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="menu-icon-open" d="M4 6h16M4 12h16M4 18h16"/><path class="menu-icon-close" d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
-      <nav id="main-navigation" aria-label="Main navigation"><a href="/#idempiere">Why Open-Source ERP</a><a href="/services/">Services</a><a href="/services/adempiere-to-idempiere-migration/">Migration</a><a href="/solutions/agentic-ai-for-erp/" class="nav-ai">Agentic AI</a><a href="/resources/">Resources</a><a href="/#why-slerptech">About</a><a href="/#contact" class="nav-contact">Discuss Your ERP Project <span aria-hidden="true">↗</span></a></nav>
+      <nav id="main-navigation" aria-label="Main navigation">
+        <details class="nav-disclosure nav-disclosure--erp" name="main-nav-disclosure"><summary>ERP Services<svg class="nav-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="nav-panel"><div class="nav-panel-group"><p class="nav-panel-heading">Implementation &amp; modernization</p><ul><li><a href="/services/idempiere-consulting/">ADempiere &amp; iDempiere Consulting</a></li><li><a href="/services/adempiere-to-idempiere-migration/">Migration &amp; Upgrades</a></li><li><a href="/services/erp-development/">Custom Development</a></li><li><a href="/#idempiere">Why Open-Source ERP?</a></li></ul></div><div class="nav-panel-group"><p class="nav-panel-heading">Integration &amp; optimization</p><ul><li><a href="/services/erp-integration/">API &amp; Systems Integration</a></li><li><a href="/services/erp-reporting/">Reporting &amp; Analytics</a></li><li><a href="/services/erp-performance-optimization/">Performance Optimization</a></li><li><a href="/services/erp-support/">ERP Support</a></li></ul></div><div class="nav-panel-footer"><a href="/services/">Explore all ERP services <span aria-hidden="true">↗</span></a></div></div></details>
+        <details class="nav-disclosure nav-disclosure--enterprise" name="main-nav-disclosure"><summary>Enterprise Solutions<svg class="nav-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="nav-panel"><div class="nav-panel-group"><p class="nav-panel-heading">Security &amp; identity</p><ul><li><a href="/services/erp-security-assessment/">ERP Security Assessment</a></li><li><a href="/resources/keycloak-centralized-identity-access-management/">Identity &amp; Access Management</a></li><li><a href="/resources/zero-trust-secure-enterprise-access/">Zero Trust &amp; Secure Access</a></li><li><a href="/resources/ransomware-protection-secure-backup-strategy/">Ransomware Protection</a></li></ul></div><div class="nav-panel-group"><p class="nav-panel-heading">Cloud &amp; resilience</p><ul><li><a href="/services/erp-cloud-hosting/">Cloud Hosting</a></li><li><a href="/resources/enterprise-disaster-recovery-business-continuity/">Disaster Recovery</a></li><li><a href="/resources/database-high-availability-automated-failover/">Database High Availability</a></li></ul></div><div class="nav-panel-group"><p class="nav-panel-heading">Managed IT operations</p><ul><li><a href="/services/erp-support-portal/">Support Portal</a></li><li><a href="/services/infrastructure-monitoring/">Infrastructure Monitoring</a></li><li><a href="/resources/centralized-logging-security-incident-monitoring/">Centralized Logging</a></li><li><a href="/services/erp-performance-optimization/">Performance Optimization</a></li></ul></div><div class="nav-panel-footer"><a href="/resources/">Explore practical guides <span aria-hidden="true">↗</span></a></div></div></details>
+        <a class="nav-direct nav-ai" href="/solutions/agentic-ai-for-erp/">Agentic AI</a>
+        <a class="nav-direct" href="/resources/">Resources</a>
+        <details class="nav-disclosure nav-disclosure--about" name="main-nav-disclosure"><summary>About Us<svg class="nav-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="nav-panel"><div class="nav-panel-group"><p class="nav-panel-heading">SLERPTECH</p><ul><li><a href="/#why-slerptech">Why SLERPTECH?</a></li><li><a href="/#approach">Our Approach</a></li><li><a href="/#contact">Contact Us</a></li></ul></div></div></details>
+        <a class="nav-contact" href="/#contact">Let’s Discuss Your Project <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
   </header>
   <main id="main-content">
@@ -135,6 +142,6 @@
       <p class="footer-disclaimer">SLERPTECH provides independent ERP services. iDempiere is a community-developed open-source project.</p>
     </div>
   </footer>
-  <script src="/navigation.js?v=20261226-seo" defer onerror="document.getElementById('page-top').classList.remove('navigation-ready')"></script>
+  <script src="/navigation.js?v=20261226-nav" defer onerror="document.getElementById('page-top').classList.remove('navigation-ready')"></script>
 </body>
 </html>

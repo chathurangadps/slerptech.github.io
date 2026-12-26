@@ -558,3 +558,49 @@ body{background:#fff!important}
 .seo-cta p { margin-block: 14px 22px; color: var(--muted); }
 @media(max-width: 900px) { .seo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .seo-content { grid-template-columns: minmax(0,1fr); gap: 34px; } }
 @media(max-width: 600px) { .seo-grid { grid-template-columns: minmax(0,1fr); } .seo-card, .seo-aside { padding: 20px; } }
+
+/* Shared enterprise navigation — native disclosure controls with keyboard and no-JS support. */
+#main-navigation .nav-disclosure { min-width: 0; }
+#main-navigation .nav-disclosure > summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; padding: 12px 0; font: inherit; color: var(--ink); white-space: nowrap; }
+#main-navigation .nav-disclosure > summary::-webkit-details-marker { display: none; }
+#main-navigation .nav-disclosure > summary:hover,
+#main-navigation .nav-disclosure[open] > summary { color: var(--red); }
+#main-navigation summary:focus-visible { outline: 3px solid #c57516; outline-offset: 3px; border-radius: 4px; }
+#main-navigation .nav-chevron { flex: 0 0 auto; transition: transform .15s ease; }
+#main-navigation .nav-disclosure[open] .nav-chevron { transform: rotate(180deg); }
+#main-navigation .nav-panel { min-width: 0; background: #fff; color: var(--ink); }
+#main-navigation .nav-panel-group { min-width: 0; }
+#main-navigation .nav-panel-heading { color: var(--navy); font-size: .8125rem; font-weight: 700; letter-spacing: .035em; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--orange); }
+#main-navigation .nav-panel ul { margin: 0; padding: 0; list-style: none; }
+#main-navigation .nav-panel a { display: block; padding: 9px 10px; line-height: 1.45; font-weight: 500; border-radius: 4px; overflow-wrap: anywhere; }
+#main-navigation .nav-panel a:hover { background: #f2f5f9; color: var(--red); }
+#main-navigation .nav-panel a:focus-visible { outline-offset: 1px; }
+#main-navigation .nav-panel-footer { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 12px; }
+#main-navigation .nav-panel-footer a { color: var(--red); font-weight: 650; display: inline-flex; align-items: center; gap: 12px; }
+#main-navigation .nav-contact { gap: 12px; font-weight: 650; }
+@media (min-width: 1281px) {
+  .site-header .header-inner { position: relative; }
+  #main-navigation { gap: clamp(14px, 1.65vw, 26px); }
+  #main-navigation > a, #main-navigation .nav-disclosure > summary { white-space: nowrap; }
+  #main-navigation .nav-contact { background: var(--navy); color: #fff; border-color: var(--navy); padding: 12px 16px; }
+  #main-navigation .nav-contact:hover { background: var(--navy-light); }
+  #main-navigation .nav-disclosure[open] > .nav-panel { position: absolute; top: 100%; right: 0; left: 0; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 26px; border: 1px solid var(--line); border-top: 3px solid var(--orange); border-radius: 0 0 6px 6px; box-shadow: 0 16px 36px rgb(16 27 48 / 15%); max-height: calc(100dvh - 105px); overflow: auto; }
+  #main-navigation .nav-disclosure--erp[open] > .nav-panel { left: auto; width: min(810px, 100%); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main-navigation .nav-disclosure--about { position: relative; }
+  #main-navigation .nav-disclosure--about[open] > .nav-panel { top: calc(100% + 20px); right: 0; left: auto; width: 250px; grid-template-columns: 1fr; gap: 12px; padding: 18px; }
+}
+@media (max-width: 1280px) {
+  #main-navigation { gap: 4px; }
+  #main-navigation .nav-disclosure > summary { justify-content: space-between; min-height: 48px; padding: 10px 12px; border-radius: 4px; white-space: normal; }
+  #main-navigation .nav-disclosure > summary:hover,
+  #main-navigation .nav-disclosure[open] > summary { background: #f2f5f9; }
+  #main-navigation .nav-disclosure[open] > .nav-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 14px 12px 16px; border-bottom: 1px solid var(--line); }
+  #main-navigation .nav-panel a { display: flex; align-items: center; min-height: 44px; font-size: .9375rem; padding: 8px 10px; }
+  #main-navigation .nav-disclosure--about[open] > .nav-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  #main-navigation .nav-disclosure[open] > .nav-panel { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main-navigation .nav-chevron { transition: none; }
+}
